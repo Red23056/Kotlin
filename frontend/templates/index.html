@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-ticket-alt"></i> Ticket Booking System</h1>
+            <div id="auth-buttons">
+                <button onclick="showLogin()">Login</button>
+                <button onclick="showRegister()">Register</button>
+            </div>
+            <div id="user-info" style="display: none;">
+                <span id="username"></span>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="search-section">
+                <input type="text" id="search-input" placeholder="Search events...">
+                <button onclick="searchEvents()">Search</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('events')">Events</button>
+                <button class="tab-button" onclick="showTab('my-tickets')">My Tickets</button>
+                <button class="tab-button" onclick="showTab('admin')" id="admin-tab" style="display: none;">Admin</button>
+            </div>
+
+            <div id="events-tab" class="tab-content">
+                <div class="events-grid" id="events-list"></div>
+            </div>
+
+            <div id="my-tickets-tab" class="tab-content" style="display: none;">
+                <div id="tickets-list"></div>
+            </div>
+
+            <div id="admin-tab" class="tab-content" style="display: none;">
+                <div class="admin-section">
+                    <h2>Create New Event</h2>
+                    <form id="create-event-form">
+                        <input type="text" name="title" placeholder="Event Title" required>
+                        <textarea name="description" placeholder="Description"></textarea>
+                        <input type="datetime-local" name="date" required>
+                        <input type="text" name="location" placeholder="Location" required>
+                        <input type="number" name="total_tickets" placeholder="Total Tickets" required>
+                        <input type="number" name="price" step="0.01" placeholder="Price" required>
+                        <input type="text" name="category" placeholder="Category">
+                        <button type="submit">Create Event</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('register-modal')">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="full_name" placeholder="Full Name">
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="ticket-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ticket-modal')">&times;</span>
+            <h2 id="event-title"></h2>
+            <div id="event-details"></div>
+            <form id="buy-ticket-form">
+                <input type="hidden" id="event-id">
+                <input type="number" id="ticket-quantity" min="1" value="1" required>
+                <button type="submit">Buy Tickets</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
